@@ -1,0 +1,39 @@
+/* ── Tailwind base layers ─────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom animations ────────────────────────────────────────────────── */
+
+/* Toast slides up from the bottom */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Cart drawer slides in from the right */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Simple fade for modals */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-toast      { animation: fadeInUp     0.3s ease forwards; }
+.animate-slideRight { animation: slideInRight 0.25s ease forwards; }
+.animate-fadeIn     { animation: fadeIn       0.2s ease forwards; }
+
+/* ── Scrollbar (optional nice touch) ─────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #9CA3AF; border-radius: 9999px; }
